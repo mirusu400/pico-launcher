@@ -6,6 +6,7 @@
 #include "vGridIcon.h"
 #include "bannerListIcon.h"
 #include "listIcon.h"
+#include "services/localization/LocalizationService.h"
 #include "sortNameAscendingIcon.h"
 #include "sortNameDescendingIcon.h"
 #include "recentIcon.h"
@@ -50,21 +51,29 @@ static RomBrowserSortMode sRomBrowserSortModes[4] =
 
 DisplaySettingsBottomSheetView::DisplaySettingsBottomSheetView(
     DisplaySettingsViewModel* viewModel, const MaterialColorScheme* materialColorScheme,
-    const IFontRepository* fontRepository)
+    const IFontRepository* fontRepository, const LocalizationService* localizationService)
     : _viewModel(viewModel)
     , _titleLabel(128, 16, 25, fontRepository->GetFont(FontType::Medium11))
     , _layoutLabel(64, 16, 25, fontRepository->GetFont(FontType::Regular10))
     , _sortingLabel(64, 16, 25, fontRepository->GetFont(FontType::Regular10))
     , _materialColorScheme(materialColorScheme)
+    , _localizationService(localizationService)
     // , _filtersLabel(64, 16, 25, fontRepository->GetFont(FontType::Regular10))
 {
-    _titleLabel.SetText(u"Display Settings");
+    auto getString = [this] (const char* key, const char* fallback)
+    {
+        return _localizationService
+            ? _localizationService->GetString(key, fallback)
+            : fallback;
+    };
+
+    _titleLabel.SetText(getString("displaySettings.title", "Display Settings"));
     AddChildTail(&_titleLabel);
-    _layoutLabel.SetText(u"Layout");
+    _layoutLabel.SetText(getString("displaySettings.layout", "Layout"));
     AddChildTail(&_layoutLabel);
-    _sortingLabel.SetText(u"Sorting");
+    _sortingLabel.SetText(getString("displaySettings.sorting", "Sorting"));
     AddChildTail(&_sortingLabel);
-    // _filtersLabel.SetText(u"Filters");
+    // _filtersLabel.SetText(getString("displaySettings.filters", "Filters"));
     // AddChildTail(&_filtersLabel);
 
     for (auto& layoutOption : _layoutOptions)

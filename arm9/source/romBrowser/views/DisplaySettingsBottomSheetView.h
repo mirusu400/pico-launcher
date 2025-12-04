@@ -8,12 +8,14 @@
 class IRomBrowserController;
 class MaterialColorScheme;
 class IFontRepository;
+class LocalizationService;
 
 class DisplaySettingsBottomSheetView : public BottomSheetView
 {
 public:
     DisplaySettingsBottomSheetView(DisplaySettingsViewModel* viewModel,
-        const MaterialColorScheme* materialColorScheme, const IFontRepository* fontRepository);
+        const MaterialColorScheme* materialColorScheme, const IFontRepository* fontRepository,
+        const LocalizationService* localizationService);
 
     void InitVram(const VramContext& vramContext) override;
     void Update() override;
@@ -42,6 +44,7 @@ private:
     // std::array<IconButton2DView, 5> _filterOptions;
 
     const MaterialColorScheme* _materialColorScheme;
+    const LocalizationService* _localizationService;
 
     IconButton2DView CreateLayoutOptionIconButton();
     IconButton2DView CreateSortOptionIconButton();

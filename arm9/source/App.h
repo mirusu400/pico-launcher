@@ -30,6 +30,7 @@
 #include "themes/ITheme.h"
 #include "core/SharedPtr.h"
 #include "animation/Animator.h"
+#include "services/localization/LocalizationService.h"
 
 class alignas(32) App : public IProcess
 {
@@ -73,6 +74,7 @@ private:
     std::unique_ptr<IThemeBackground> _bottomBackground;
 
     IAppSettingsService& _appSettingsService;
+    LocalizationService _localizationService;
     IBgmService& _bgmService;
     volatile bool _exit = false;
 
